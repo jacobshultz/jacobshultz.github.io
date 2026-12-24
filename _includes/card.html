@@ -1,0 +1,25 @@
+{% assign item = include.item %}
+<article class="card">
+  <div class="card-top">
+    <h3>{{ item.title }}</h3>
+    <span>{{ item.dates }}</span>
+  </div>
+  {% if item.organization %}
+    <p class="org">For {{ item.organization }}</p>
+  {% elsif item.position %}
+    <p class="org">{{ item.position }}</p>
+  {% endif %}
+  {% if item.repo or item.youtube %}
+    <p class="card-links">
+      {% if item.repo %}<a href="{{ item.repo }}">GitHub</a>{% endif %}
+      {% if item.youtube %}<a href="{{ item.youtube }}">YouTube</a>{% endif %}
+    </p>
+  {% endif %}
+  <details>
+    <summary>{{ item.summary }}</summary>
+    {{ item.content }}
+  </details>
+  {% if item.skills %}
+    <p class="skills">SKILLS: {{ item.skills }}</p>
+  {% endif %}
+</article>

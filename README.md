@@ -1,3 +1,1 @@
-# jacobshultz.github.io
-
-My Portfolio Page
+`docker run --rm -it -p 4000:4000 -v "${PWD}:/site" -v jekyll-gems:/usr/local/bundle -w /site ruby:3.3 sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --force_polling"`

@@ -1,0 +1,22 @@
+title: Jacob Shultz
+description: Experience, projects, and posts from Jacob Shultz.
+# Full address of the live site. Change this if you move to a custom domain.
+url: "https://jacobshultz.github.io"
+# Default link preview image, 1200 x 627. An article can set its own with image: in front matter.
+image: /images/share.png
+
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+  experience:
+    output: false
+  projects:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article

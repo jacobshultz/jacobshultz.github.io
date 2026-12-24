@@ -1,39 +1,52 @@
-<!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="author" author="Jacob Shultz" />
-    <meta name="description" content="Portfolio Website" />
-    <meta name="viewport" content="width=device-width" , initial-scale="1.0" />
+---
+layout: default
+---
+<header>
+  <h1>Hi, I'm Jacob.</h1>
+  <p>Software Development Professional</p>
+  <p>Contact me: <a href="mailto:jshultz.biz@outlook.com">jshultz.biz@outlook.com</a></p>
+  <p id="splash"></p>
+</header>
 
-    <title>Boot</title>
-    <link rel="stylesheet" href="styling/main.css" type="text/css" />
-    <link rel="stylesheet" href="styling/animations.css" type="text/css" />
-    <link rel="stylesheet" href="styling/popup.css" type="text/css" />
-    <script src="scripts/animations.js" defer></script>
-    <script src="scripts/sounds.js" defer></script>
-    <script src="scripts/boot.js" defer></script>
-  </head>
+<div class="top">
+  {% include nav.html %}
 
-  <body>
-    <div class="crt-screen-glow"></div>
-    <div class="crt-screen-scanlines"></div>
+  <section class="posts">
+    <h2>Posts</h2>
+    <ul>
+      {% assign articles = site.articles | sort: "date" | reverse %}
+      {% for article in articles %}
+        <li class="post">
+          <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
+          <span>{{ article.date | date: "%Y-%m-%d" }}</span>
+          <p>{{ article.summary }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
 
-    <div class="center-area">
-      <div id="msg-start" class="popup-box">
-        <div id="txt-start-msg" class="popup-text">
-          Epilepsy - Caution: flickering light. Press any key or click anywhere
-          to boot.
-        </div>
-      </div>
-    </div>
+<details class="section">
+  <summary><h2>Experience</h2></summary>
+  {% assign jobs = site.experience | sort: "order", "last" %}
+  {% for job in jobs %}
+    {% include card.html item=job %}
+  {% endfor %}
+</details>
 
-    <div class="bottom-center-area">
-      <div id="btn-skip" class="popup-box">
-        <div id="txt-skip" class="popup-text">Skip</div>
-        <br />
-      </div>
-    </div>
-    <div class="main-text" id="boot-text"></div>
-  </body>
-</html>
+<details class="section">
+  <summary><h2>Projects</h2></summary>
+  {% assign projects = site.projects | sort: "order", "last" %}
+  {% for project in projects %}
+    {% include card.html item=project %}
+  {% endfor %}
+</details>
+
+<script>
+  const splashes = {{ site.data.splash | jsonify }};
+  const today = new Date();
+  const isJune3 = today.getMonth() === 5 && today.getDate() === 3;
+  document.getElementById("splash").textContent = isJune3
+    ? "Happy birthday to my lovely Lauren!!! <3"
+    : splashes[Math.floor(Math.random() * splashes.length)];
+</script>

@@ -1,0 +1,310 @@
+/* CRT screen: phosphor glow on a dark tube, with scanlines.
+   A hue and a chroma drive every color. scripts/crt.js picks green, amber, white, or blue per tab.
+   These defaults are green. */
+:root {
+    --crt-hue: 150;
+    --crt-chroma: 1;
+    --crt-color: oklch(0.888 calc(0.202 * var(--crt-chroma)) var(--crt-hue));
+    --crt-color-dim: oklch(0.684 calc(0.158 * var(--crt-chroma)) var(--crt-hue));
+    --crt-color-very-dim: oklch(0.434 calc(0.096 * var(--crt-chroma)) var(--crt-hue));
+    --crt-backcolor: oklch(0.343 calc(0.047 * var(--crt-chroma)) var(--crt-hue));
+    --crt-shadow: oklch(0.223 calc(0.05 * var(--crt-chroma)) var(--crt-hue));
+    --crt-glow: 0 0 2px currentColor, 0 0 2px currentColor;
+    color-scheme: dark;
+}
+
+/* Scrollbar in the CRT colors. The pixel cursors are drawn by scripts/crt.js;
+   without it, the normal cursors show. */
+html {
+    scrollbar-color: var(--crt-color-dim) var(--crt-backcolor);
+    cursor: var(--crt-cursor, default);
+}
+
+a,
+summary {
+    cursor: var(--crt-pointer, pointer);
+}
+
+body {
+    background: var(--crt-backcolor);
+    color: var(--crt-color);
+    text-shadow: var(--crt-glow);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-width: 100vh;
+    margin: 0 auto;
+    padding: 2rem 5%;
+}
+
+/* Scanlines over the whole screen. Clicks pass through. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        color-mix(in srgb, var(--crt-shadow) 20%, transparent) 2px,
+        color-mix(in srgb, var(--crt-shadow) 20%, transparent) 4px
+    );
+    pointer-events: none;
+}
+
+::selection {
+    background: var(--crt-color);
+    color: var(--crt-color-very-dim);
+}
+
+a {
+    color: var(--crt-color);
+}
+
+a:hover {
+    color: var(--crt-color-dim);
+}
+
+a:active {
+    color: var(--crt-color-very-dim);
+}
+
+:focus-visible {
+    outline: 2px solid var(--crt-color);
+    outline-offset: 2px;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed var(--crt-color);
+}
+
+img {
+    max-width: 100%;
+    /* Tints images to the phosphor color. Green matches the old 80deg rotation. */
+    filter: grayscale(100%) contrast(70%) brightness(120%) sepia(100%) hue-rotate(calc((var(--crt-hue) - 70) * 1deg)) saturate(calc(var(--crt-chroma) * 200%));
+}
+
+/* Links beside posts */
+.top {
+    display: flex;
+    gap: 1.5rem 5%;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.posts {
+    flex: 1;
+}
+
+.posts h2 {
+    margin-top: 0;
+}
+
+.posts ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Boxes */
+.post,
+.section,
+.card,
+.article {
+    border: 1px solid var(--crt-color-dim);
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.post {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 1rem;
+}
+
+.post h3,
+.card-top h3 {
+    margin: 0;
+}
+
+.post p {
+    grid-column: 1 / -1;
+    margin: 0.25rem 0 0;
+}
+
+/* Experience and Projects */
+.section > summary {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.section > summary h2 {
+    display: inline;
+    font-size: inherit;
+}
+
+.section[open] > summary {
+    margin-bottom: 1rem;
+}
+
+.card-top,
+.article-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+}
+
+.org {
+    font-weight: bold;
+    font-style: italic;
+    margin: 0.25rem 0;
+}
+
+.card-links {
+    display: flex;
+    gap: 1rem;
+    margin: 0.25rem 0;
+}
+
+.card details {
+    margin: 0.5rem 0;
+}
+
+.card details :is(h1, h2, h3, h4) {
+    font-size: 1em;
+}
+
+/* Posts and cards in reverse video: dark green on bright green */
+.post,
+.card {
+    background: var(--crt-color);
+    color: var(--crt-backcolor);
+    text-shadow: none;
+    box-shadow: 0 0 6px var(--crt-color);
+}
+
+.post a,
+.card a {
+    color: inherit;
+}
+
+.post a:hover,
+.card a:hover {
+    text-decoration: none;
+}
+
+.card hr {
+    border-top-color: currentColor;
+}
+
+.post :focus-visible,
+.card :focus-visible {
+    outline-color: var(--crt-backcolor);
+}
+
+.post ::selection,
+.card ::selection {
+    background: var(--crt-backcolor);
+    color: var(--crt-color);
+}
+
+.skills {
+    font-weight: bold;
+}
+
+/* Article page */
+.return {
+    font-weight: bold;
+}
+
+.article {
+    padding: 2%;
+    margin-top: 1rem;
+}
+
+/* Markdown content */
+pre,
+code {
+    background: var(--crt-color-very-dim);
+    border-radius: 4px;
+}
+
+pre {
+    padding: 0.75rem;
+    overflow-x: auto;
+}
+
+pre code {
+    background: none;
+}
+
+blockquote {
+    margin: 1em 0;
+    padding: 0.5em 1em;
+    border-left: 4px solid var(--crt-color-dim);
+    font-style: italic;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid var(--crt-color-dim);
+    padding: 0.25rem 0.5rem;
+}
+
+/* Animations */
+#splash {
+    width: fit-content;
+    font-size: 1.5em;
+    font-weight: bold;
+    transform-origin: left center;
+    animation: boing 0.4s ease-in-out infinite alternate;
+}
+
+/* The picture rolls and flickers once per page load.
+   --rolls is picked at random in _layouts/default.html. */
+.screen {
+    animation:
+        roll 0.1s ease-in-out var(--rolls, 3),
+        flicker 0.1s linear 6;
+}
+
+@keyframes boing {
+    to { transform: scale(1.09); }
+}
+
+/* Moves up only. Moving down would briefly add a scrollbar. */
+@keyframes roll {
+    to { transform: translateY(-100vh); }
+}
+
+/* Dims instead of blinking to near-black, so it never strobes */
+@keyframes flicker {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+    52% { opacity: 1; }
+    55% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen,
+    #splash {
+        animation: none;
+    }
+}
+
+/* Stack links above posts on narrow screens */
+@media (max-width: 30rem) {
+    .top {
+        flex-direction: column;
+    }
+}
