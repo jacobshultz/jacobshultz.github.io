@@ -1,4 +1,4 @@
-// CRT setup. Loaded in <head>, so it runs before the page draws.
+// CRT setup. Load in <head> so it runs before the page draws.
 {
   const root = document.documentElement;
 
@@ -12,8 +12,8 @@
   const PHOSPHORS = {
     green: { hue: 150, chroma: 1 },
     amber: { hue: 60, chroma: 1 },
-    white: { hue: 255, chroma: 1 },
-    blue: { hue: 260, chroma: 1 },
+    white: { hue: 250, chroma: 0 },
+    blue: { hue: 215, chroma: 0.3 },
   };
   const names = Object.keys(PHOSPHORS);
   const saved = load("crt-phosphor");
@@ -24,26 +24,6 @@
 
   // Roll the picture 2 to 5 times on this load (see .screen in global.css)
   root.style.setProperty("--rolls", 2 + Math.random() * 3);
-
-  // Static: a random clip on each page load, never the same clip twice in a row.
-  // Browsers block sound until the visitor clicks or types on the page. If this
-  // load is blocked, the clip plays on the first click or key press instead.
-  const CLIPS = 14; // sounds/static/0.mp3 to 13.mp3
-  const last = Number(load("crt-clip") ?? -1);
-  let clip;
-  do clip = Math.floor(Math.random() * CLIPS); while (clip === last);
-  save("crt-clip", clip);
-
-  const audio = new Audio(new URL(`../sounds/static/${clip}.mp3`, document.currentScript.src));
-  const playOnFirstInput = () => {
-    removeEventListener("pointerdown", playOnFirstInput);
-    removeEventListener("keydown", playOnFirstInput);
-    audio.play().catch(() => {});
-  };
-  audio.play().catch(() => {
-    addEventListener("pointerdown", playOnFirstInput);
-    addEventListener("keydown", playOnFirstInput);
-  });
 
   // Pixel cursors, drawn in this tab's colors. X = outline, # = fill.
   const ARROW = `

@@ -1,0 +1,23 @@
+# Local preview without installing Ruby.
+#   docker compose up    then open http://localhost:4000
+#   Saving a file rebuilds the site. Ctrl+C stops it.
+services:
+  jekyll:
+    build:
+      # Ruby 3.3 matches GitHub Pages. Node.js is there because GitHub's
+      # CoffeeScript plugin, which the github-pages gem loads, needs a JavaScript runtime.
+      dockerfile_inline: |
+        FROM ruby:3.3
+        RUN apt-get update \
+         && apt-get install -y --no-install-recommends nodejs \
+         && rm -rf /var/lib/apt/lists/*
+    working_dir: /site
+    command: sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/site
+      - gems:/usr/local/bundle # keeps installed gems between runs
+
+volumes:
+  gems:

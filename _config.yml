@@ -1,9 +1,10 @@
 title: Jacob Shultz
-description: Experience, projects, and posts from Jacob Shultz.
+description: Experience, projects, and posts from Jacob Shultz, software development professional.
 # Full address of the live site. Change this if you move to a custom domain.
 url: "https://jacobshultz.github.io"
 # Default link preview image, 1200 x 627. An article can set its own with image: in front matter.
 image: /images/share.png
+future: true
 
 collections:
   articles:
@@ -20,3 +21,11 @@ defaults:
       type: articles
     values:
       layout: article
+
+# Repo files that shouldn't be published on the live site
+exclude:
+  - compose.yaml
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

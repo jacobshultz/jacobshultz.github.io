@@ -23,13 +23,14 @@
 
     <link rel="stylesheet" href="{{ '/style/global.css' | relative_url }}" />
     <script src="{{ '/scripts/crt.js' | relative_url }}"></script>
+    <script src="{{ '/scripts/main.js' | relative_url }}"></script>
   </head>
   <body>
     <div class="screen">
       {{ content }}
       <footer>
         <hr />
-        <p>&copy; jacob shultz {{ site.time | date: "%Y" }}</p>
+        <p>&copy; jacob shultz <span id="year"></span></p>
       </footer>
     </div>
   </body>
